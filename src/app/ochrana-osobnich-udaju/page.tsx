@@ -105,19 +105,20 @@ export default function PrivacyPage() {
         <Section title="Kdo další k údajům má přístup">
           <p>Jen služby, bez kterých by web a pošta nefungovaly:</p>
           <ul className={LIST}>
-            <li>Vercel Inc. (USA) provozuje web a vede technické záznamy o přístupech.</li>
-            <li>Formspree, Inc. (USA) doručí vyplněný formulář do našeho e-mailu.</li>
-            <li>WEDOS Internet, a.s. (ČR) provozuje naši e-mailovou schránku.</li>
+            <li>poskytovatel hostingu, který provozuje web a vede technické záznamy o přístupech,</li>
+            <li>služba, která doručí vyplněný formulář do našeho e-mailu,</li>
+            <li>poskytovatel e-mailových schránek.</li>
           </ul>
           <p className="mt-4">
-            Přenos do USA se řídí standardními smluvními doložkami schválenými Evropskou komisí,
-            případně rámcem EU–USA pro ochranu osobních údajů.
+            Všichni údaje zpracovávají jen podle našich pokynů. Pokud některý z nich data přenáší
+            mimo EU (například do USA), děje se tak na základě standardních smluvních doložek
+            schválených Evropskou komisí, případně rámce EU–USA pro ochranu osobních údajů.
           </p>
         </Section>
 
         <Section id="cookies" title="Cookies a měření návštěvnosti">
           <p>
-            Základní návštěvnost měříme službou Vercel Web Analytics. Ta cookies neukládá
+            Základní návštěvnost měříme nástrojem, který cookies neukládá
             a jednotlivé návštěvníky nerozlišuje déle než jeden den. Vidíme jen souhrnná čísla,
             třeba kolik lidí přišlo na stránku fotovoltaiky. Běží proto i bez vašeho souhlasu.
           </p>

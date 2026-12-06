@@ -50,3 +50,6 @@ tsconfig.tsbuildinfo
 
 # Pracovní poznámky klienta k revizi webu
 *.xlsx
+
+# Hesla k poštovním schránkám (nikdy necommitovat)
+Hesla.json.txt
