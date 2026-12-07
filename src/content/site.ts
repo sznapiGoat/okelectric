@@ -187,7 +187,7 @@ export const TEAM: TeamMember[] = [
     role: "Elektrikář",
     phone: "+420775338093",
     phoneDisplay: "+420 775 338 093",
-    email: "milan.stecha@outlook.com",
+    email: "stecha@okelectric.cz",
     town: "Písek",
     handles: ["elektroinstalace", "rekuperace"],
     ico: "23358661",
