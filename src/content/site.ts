@@ -33,9 +33,16 @@ export const NAP = {
    * Odkaz přes CID profilu, platí i po přejmenování.
    */
   googleMaps: "https://maps.google.com/?cid=16346818538660126167",
-  // Facebook a Instagram firma podle klienta nemá (20. 11. 2026), odkazy
-  // z webu zmizely. Dřív tu byly facebook.com/okelectriccz a instagram.com/okelectric.cz.
+  // Facebook a Instagram firma má, ale nikdo se o ně nestará, proto na webu nejsou
+  // (8. 12. 2026). Až se o ně někdo začne starat: facebook.com/okelectriccz
+  // a instagram.com/okelectric.cz.
 } as const;
+
+/**
+ * Kam chodí poptávky z formuláře (domluveno 7. 12. 2026). Majitel této schránky je
+ * zároveň správcem údajů z formuláře, viz stránka Zpracování osobních údajů.
+ */
+export const FORM_TO = "lesak@okelectric.cz";
 
 /**
  * Působnost. Web říká, ODKUD firma je, ne KDE působí.

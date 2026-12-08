@@ -11,7 +11,7 @@ import { MailIcon, PhoneIcon } from "@/components/BrandIcons";
 export const metadata = pageMetadata({
   title: "Kontakt | Elektrikáři a topenáři od Písku | OKelectric",
   description:
-    "Telefonní čísla a e-maily na jednotlivé členy týmu OKelectric. Sídlo máme u Písku, pracovní dny 7 až 18 hodin. Havárie řešíme dle možností i o víkendech.",
+    "Telefonní čísla a e-maily na jednotlivé členy týmu OKelectric. Sídlo máme u Písku, pracovní dny 8 až 17 hodin. Havárie řešíme dle možností i o víkendech.",
   path: "/kontakt",
 });
 
@@ -21,7 +21,8 @@ const crumbs = [
 ];
 
 export default function ContactPage() {
-  const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+  // Formulář posílá na vlastní /api/poptavka, které potřebuje přístup ke schránce.
+  const formEndpoint = process.env.SMTP_USER && process.env.SMTP_PASS ? "/api/poptavka" : null;
 
   return (
     <>
@@ -78,8 +79,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Formulář se objeví, jakmile je nastavené NEXT_PUBLIC_FORM_ENDPOINT.
-          Bez endpointu by šlo o tlačítko, které nikam neodesílá. */}
+      {/* Formulář se objeví, jakmile jsou nastavené SMTP_USER a SMTP_PASS.
+          Bez nich by šlo o tlačítko, které nikam neodesílá. */}
       {formEndpoint && (
         <section className="border-b border-line bg-mist py-16 sm:py-20" aria-labelledby="poptavka">
           <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-16">

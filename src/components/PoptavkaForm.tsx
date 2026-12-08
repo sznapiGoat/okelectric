@@ -6,6 +6,7 @@ import { Loader2, Send } from "lucide-react";
 import { SERVICES } from "@/content/services";
 import { NAP } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import { CheckIcon } from "@/components/BrandIcons";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -14,9 +15,8 @@ const FIELD =
   "w-full border border-line bg-paper px-3.5 py-3 text-[0.9375rem] text-ink transition-colors placeholder:text-ink-faint focus:border-ink focus:outline-none";
 
 /**
- * Poptávkový formulář. Odesílá na endpoint z NEXT_PUBLIC_FORM_ENDPOINT
- * (počítá se s Formspree, ale postačí cokoliv, co přijme POST s JSON).
- * Bez nastavené proměnné se formulář vůbec nevykreslí, viz stránka Kontakt.
+ * Poptávkový formulář. Odesílá JSON na /api/poptavka, které ho pošle e-mailem.
+ * Bez nastavené schránky se formulář vůbec nevykreslí, viz stránka Kontakt.
  */
 export function PoptavkaForm({ endpoint }: { endpoint: string }) {
   const id = useId();
@@ -58,6 +58,7 @@ export function PoptavkaForm({ endpoint }: { endpoint: string }) {
         body: JSON.stringify(Object.fromEntries(data.entries())),
       });
       if (!res.ok) throw new Error(String(res.status));
+      track("generate_lead", { form: "poptavka", sluzba: String(data.get("sluzba") || "neví") });
       setStatus("sent");
       form.reset();
     } catch {

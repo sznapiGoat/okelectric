@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAP, TEAM } from "@/content/site";
+import { FORM_TO, NAP, TEAM } from "@/content/site";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,13 +18,14 @@ const crumbs = [
 ];
 
 /** Datum poslední úpravy textu. Při změně posunout i v sitemap.ts. */
-const UPDATED = "26. 10. 2026";
+const UPDATED = "8. 12. 2026";
 
 /*
- * Poptávky z formuláře chodí na NAP.email, proto je správcem jeho majitel.
- * Pokud se to změní (jiná adresa, jiný člověk), upravit správce níž.
+ * Správcem údajů z formuláře je majitel schránky, kam poptávky chodí (FORM_TO),
+ * u e-mailu na webu (NAP.email) majitel té adresy.
  */
-const controller = TEAM.find((m) => m.email === NAP.email) ?? TEAM[0];
+const formController = TEAM.find((m) => m.email === FORM_TO) ?? TEAM[0];
+const mailController = TEAM.find((m) => m.email === NAP.email) ?? TEAM[0];
 
 function Section({
   title,
@@ -65,8 +66,14 @@ export default function PrivacyPage() {
         <Section title="Kdo údaje zpracovává">
           <p>
             Pod značkou OKelectric pracují samostatní podnikatelé. Správcem údajů z poptávkového
-            formuláře a z e-mailu {NAP.email} je {controller.name}, IČO {controller.ico},{" "}
-            {controller.address}.
+            formuláře je {formController.name}, IČO {formController.ico}, {formController.address}.
+            {formController !== mailController && (
+              <>
+                {" "}
+                Správcem údajů z e-mailu {NAP.email} je {mailController.name}, IČO{" "}
+                {mailController.ico}, {mailController.address}.
+              </>
+            )}
           </p>
           <p>
             Když zavoláte nebo napíšete přímo někomu jinému z týmu, správcem je ten, s kým jednáte.
@@ -106,7 +113,6 @@ export default function PrivacyPage() {
           <p>Jen služby, bez kterých by web a pošta nefungovaly:</p>
           <ul className={LIST}>
             <li>poskytovatel hostingu, který provozuje web a vede technické záznamy o přístupech,</li>
-            <li>služba, která doručí vyplněný formulář do našeho e-mailu,</li>
             <li>poskytovatel e-mailových schránek.</li>
           </ul>
           <p className="mt-4">
@@ -141,12 +147,12 @@ export default function PrivacyPage() {
           <p>
             Můžete chtít vědět, jaké údaje o vás máme, nechat je opravit nebo smazat, omezit jejich
             zpracování, vznést námitku nebo je dostat ve strojově čitelné podobě. Stačí napsat na{" "}
-            <a href={`mailto:${controller.email}`} className={LINK}>
-              {controller.email}
+            <a href={`mailto:${mailController.email}`} className={LINK}>
+              {mailController.email}
             </a>{" "}
             nebo zavolat na{" "}
-            <a href={`tel:${controller.phone}`} className={LINK}>
-              {controller.phoneDisplay}
+            <a href={`tel:${mailController.phone}`} className={LINK}>
+              {mailController.phoneDisplay}
             </a>
             . Odpovíme nejpozději do měsíce.
           </p>

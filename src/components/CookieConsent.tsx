@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { trackContactClicks } from "@/lib/analytics";
 
 const GA_ID = "G-P3VJ2GXD5V";
 const STORAGE_KEY = "ok-cookies";
@@ -58,6 +59,11 @@ export function CookieConsent() {
     window.addEventListener(OPEN_CONSENT_EVENT, reopen);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
   }, []);
+
+  // Měření kliknutí na telefon a e-mail, jen se souhlasem.
+  useEffect(() => {
+    if (choice === "granted") return trackContactClicks();
+  }, [choice]);
 
   function decide(next: Choice) {
     saveChoice(next);
