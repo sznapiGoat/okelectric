@@ -79,10 +79,10 @@ zpracování.
 
 - **IČO a DIČ.** Současný web je neuvádí, proto nejsou ani tady. Doplňte v
   `src/content/site.ts` (`NAP`) a promítne se do JSON-LD i do patičky.
-- **Telefon v profilu na Googlu.** Adresa, souřadnice a otevírací doba na webu jsou převzaté
-  z profilu firmy na Mapách Google. Profil ale uvádí telefon 776 229 279 (Lesák), zatímco
-  web vede poptávky na 739 664 789 (Krejčí). Firma má v profilu telefon přepsat na
-  739 664 789, aby se údaje shodovaly.
+- **Profil na Googlu.** Hlavní je profil Krejčího (Husova, 398 11 Protivín, 739 664 789),
+  web z něj bere adresu, telefon a otevírací dobu. Lesákův profil ve Smetanově Lhotě se
+  ruší. V profilu doplnit číslo popisné 304 (podle ARES). Profil uvádí otevírací dobu
+  Po–So 8–17, web zatím jen Po–Pá. Sobotu potvrdit s firmou a sjednotit.
 - **Fotografie týmu.** `TeamMemberCard` je zatím bez portrétů.
 - **Kontaktní formulář.** Web záměrně tlačí na telefon, formulář v tomto průchodu není.
 - **Texty klimatizace** jsou návrh. Potvrdit s firmou značky, se kterými pracují, a kdo obor vede

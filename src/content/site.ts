@@ -12,20 +12,27 @@ export const NAP = {
    * údaje o firmě na webu a v profilu shodovaly. Při změně upravit na obou místech.
    * Firma nemá vlastní IČO, každý z týmu je samostatná OSVČ, viz TEAM.
    */
-  streetAddress: "Smetanova Lhota 12",
-  addressLocality: "Smetanova Lhota",
+  // Hlavní je od 8. 12. 2026 profil Krejčího (Protivín, má recenze), Lesákův
+  // profil ve Smetanově Lhotě se ruší. Profil uvádí jen "Husova, 398 11 Protivín",
+  // číslo popisné 304 je z ARES a má se doplnit i do profilu.
+  streetAddress: "Husova 304",
+  addressLocality: "Protivín",
   addressRegion: "Jihočeský kraj",
-  postalCode: "398 04",
+  postalCode: "398 11",
   addressCountry: "CZ",
-  geo: { latitude: 49.4483256, longitude: 14.0879804 },
+  // Střed ulice Husova podle OpenStreetMap, přesný bod domu v OSM není.
+  geo: { latitude: 49.2066, longitude: 14.2168 },
   /**
    * Otevírací doba podle profilu firmy na Googlu. Musí se shodovat s profilem,
    * jinak Google bere údaje o firmě jako nespolehlivé.
    */
-  openingHours: { days: "Po–Pá", opens: "07:00", closes: "18:00" },
-  /** Profil firmy na Mapách Google. Odkazuje na něj kontakt i strukturovaná data. */
-  googleMaps:
-    "https://www.google.com/maps/search/?api=1&query=OK%20electric&query_place_id=ChIJ49V39gZBC0cRF1YhDj3FTJs",
+  // Profil má Po–So 8–17 (8. 12. 2026). Sobota zatím není potvrzená, viz README.
+  openingHours: { days: "Po–Pá", opens: "08:00", closes: "17:00" },
+  /**
+   * Profil firmy na Mapách Google. Odkazuje na něj kontakt i strukturovaná data.
+   * Odkaz přes CID profilu, platí i po přejmenování.
+   */
+  googleMaps: "https://maps.google.com/?cid=16346818538660126167",
   // Facebook a Instagram firma podle klienta nemá (20. 11. 2026), odkazy
   // z webu zmizely. Dřív tu byly facebook.com/okelectriccz a instagram.com/okelectric.cz.
 } as const;

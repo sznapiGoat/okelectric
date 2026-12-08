@@ -80,7 +80,7 @@ export function localBusinessSchema() {
     name: NAP.name,
     legalName: NAP.legalName,
     description:
-      "Elektrikáři a topenáři se sídlem ve Smetanově Lhotě u Písku. Elektroinstalace a hromosvody, tepelná čerpadla, fotovoltaika, rekuperace, klimatizace, kamery a zabezpečení, revize a projekty.",
+      "Elektrikáři a topenáři se sídlem v Protivíně u Písku. Elektroinstalace a hromosvody, tepelná čerpadla, fotovoltaika, rekuperace, klimatizace, kamery a zabezpečení, revize a projekty.",
     url: SITE_URL,
     telephone: NAP.phone,
     email: NAP.email,
